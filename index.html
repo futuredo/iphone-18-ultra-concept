@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Apple (中国大陆) - iPhone 18 Ultra 官方概念网页 - 次世代设计</title>
+    <meta name="description" content="探索 Apple iPhone 18 Ultra 次世代概念官网。搭载 A20 Ultra 神经突触处理器，空间全息投影镜头，自愈合钛金属中框与光子固态电池，重塑科技形态。">
+    <!-- Google Fonts integration for premium futuristic aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 次世代星空背景粒子层 -->
+    <div class="stars-particle-bg" id="stars-particle-bg">
+        <canvas id="space-canvas"></canvas>
+    </div>
+
+    <!-- 全局导航栏 -->
+    <nav class="global-nav" id="global-nav">
+        <div class="nav-container">
+            <!-- 移动端汉堡菜单触发器 -->
+            <button class="menu-trigger" id="menu-trigger" aria-label="打开菜单">
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- 导航平滑滑轨光影指示器 -->
+            <div class="nav-active-line" id="nav-active-line"></div>
+
+            <ul class="nav-list">
+                <li class="nav-item nav-logo-item">
+                    <a href="#" class="nav-icon" aria-label="Apple 首页">
+                        <svg viewBox="0 0 18 18">
+                            <path d="M15.56 10.1a4 4 0 0 1 2.42 3.65 3.93 3.93 0 0 1-2.06 3.44c-.76.9-1.57 1.8-2.6 1.8-1 0-1.34-.6-2.48-.6-1.15 0-1.5.58-2.48.6-1 0-1.93-1-2.7-2.08C4.1 14.83 2.83 11.5 2.83 8.87c0-4.14 2.7-6.32 5.35-6.32 1.12 0 2.1.66 2.74.66.64 0 1.7-.72 3.03-.72a4.57 4.57 0 0 1 3.56 1.94 4.38 4.38 0 0 0-1.95 5.67zM12.92.83A4.2 4.2 0 0 0 14 0a4.34 4.34 0 0 0-2.88 1.48 4.07 4.07 0 0 0-1.12 2.92 3.82 3.82 0 0 0 2.92-3.57z"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item"><a href="#" data-dropdown="store">商店</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="mac">Mac</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="ipad">iPad</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="iphone">iPhone</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="watch">Watch</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="vision">Vision</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="airpods">AirPods</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="entertainment">娱乐</a></li>
+                <li class="nav-item"><a href="#" data-dropdown="support">技术支持</a></li>
+                
+                <li class="nav-item nav-search-item">
+                    <a href="#" class="nav-icon" aria-label="搜索">
+                        <svg viewBox="0 0 18 18">
+                            <path d="M17.7 16.3l-4.5-4.5c.9-1.2 1.5-2.7 1.5-4.3C14.7 3.4 11.3 0 7.3 0S0 3.4 0 7.5s3.4 7.5 7.3 7.5c1.6 0 3.1-.6 4.3-1.5l4.5 4.5c.2.2.5.3.8.3.3 0 .6-.1.8-.3.4-.4.4-1.1.2-1.5zM7.3 13.5c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item nav-bag-item">
+                    <a href="#" class="nav-icon" id="cart-icon" aria-label="购物袋">
+                        <svg viewBox="0 0 18 18">
+                            <path d="M13 5V4c0-2.2-1.8-4-4-4S5 1.8 5 4v1H2v12c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V5h-3zm-6-1c0-1.1.9-2 2-2s2 .9 2 2v1H7V4zm9 13c0 .6-.4 1-1 1H4c-.6 0-1-.4-1-1V6h13v11z"/>
+                        </svg>
+                        <span class="cart-badge" id="cart-badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 下拉 Mega Menu 面板 -->
+        <div class="nav-dropdown-panel" id="nav-dropdown-panel">
+            <!-- 动态注入内容的容器 -->
+            <div class="dropdown-content" id="dropdown-content">
+                <!-- 模版占位，实际由 JS 根据点击注入 -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- 毛玻璃底层模糊遮罩 -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <!-- 顶通优惠公告条 -->
+    <div class="ribbon">
+        <span>用上一代设备换购全新的 iPhone 18 系列，可享预计最高达 RMB 8,000 的折抵优惠*。</span>
+        <a href="#" class="ribbon-link">立即探索次世代换购计划 <svg viewBox="0 0 18 18" style="width:10px; height:10px; fill:currentColor; margin-left:2px;"><path d="M5 1l9 8-9 8v-2l7-6-7-6z"/></svg></a>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+
+        <!-- 巨幕区块 1: iPhone 18 Ultra 主视觉 -->
+        <section class="section section-hero" id="hero-iphone">
+            <div class="tile-wrapper scroll-reveal">
+                <a href="#" class="tile-link"></a>
+                <!-- HUD 精密工程参数 -->
+                <div class="hud-container">
+                    <div class="hud-spec-label">[ DESIGN SPECS: IPHONE 18 ULTRA ]</div>
+                    <div class="hud-spec-scale">[ SCALE: 1.0000 ]</div>
+                </div>
+                <!-- 极光背景发光层 -->
+                <div class="tile-image-bg-glow glow-iphone"></div>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h2 class="tile-headline">iPhone 18 Ultra</h2>
+                        <p class="tile-subhead">光子跃迁，重塑现实。</p>
+                    </div>
+                    <div class="tile-ctas">
+                        <a href="#customizer-section" class="button">立即选购</a>
+                        <a href="#ai-section" class="button button-secondary">探索空间智能</a>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <picture>
+                        <img src="images/iphone_18_ultra_hero.png" alt="iPhone 18 Ultra 概念外观">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <!-- 巨幕区块 2: A20 Ultra Precision Engineering -->
+        <section class="section section-hero" id="hero-macbook">
+            <div class="tile-wrapper scroll-reveal">
+                <a href="#" class="tile-link"></a>
+                <!-- HUD 精密工程参数 -->
+                <div class="hud-container">
+                    <div class="hud-spec-label">[ CORE ARCHITECTURE: A20 ULTRA ]</div>
+                    <div class="hud-spec-scale">[ NODE: 1.4nm NEURAL ]</div>
+                </div>
+                <!-- 极光背景发光层 -->
+                <div class="tile-image-bg-glow glow-macbook"></div>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h2 class="tile-headline">次世代精密工程</h2>
+                        <p class="tile-subhead">全三维组装，超视距性能。见证 A20 Ultra 的神经突触力量。</p>
+                    </div>
+                    <div class="tile-ctas">
+                        <a href="#" class="button">解构芯片设计</a>
+                        <a href="#" class="button button-secondary">规格参数</a>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <picture>
+                        <img src="images/iphone_18_disassembly.png" alt="iPhone 18 Ultra 3D 拆装蓝图">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <!-- 巨幕区块 3: 空间全息投影镜头 -->
+        <section class="section section-hero" id="hero-ipad">
+            <div class="tile-wrapper scroll-reveal">
+                <a href="#" class="tile-link"></a>
+                <!-- HUD 精密工程参数 -->
+                <div class="hud-container">
+                    <div class="hud-grid-pattern"></div>
+                    <div class="hud-spec-label">[ OPTICAL ENGINE: SPATIAL HOLO ]</div>
+                    <div class="hud-spec-scale">[ DEPTH: 3.5m FIELD ]</div>
+                </div>
+                <!-- 极光背景发光层 -->
+                <div class="tile-image-bg-glow glow-ipad"></div>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h2 class="tile-headline">空间全息投影</h2>
+                        <p class="tile-subhead">打破屏幕边界，让视界升维。</p>
+                    </div>
+                    <div class="tile-ctas">
+                        <a href="#" class="button">体验全息视界</a>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <picture>
+                        <img src="images/iphone_18_hologram.png" alt="iPhone 18 Ultra 空间全息投影引擎">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apple Intelligence & Siri 滚动霓虹交互特效区 -->
+        <section class="section ai-section" id="ai-section">
+            <div class="siri-glow-outline"></div>
+            <!-- Siri 炫彩有机流体 Canvas 容器 -->
+            <div class="ai-siri-canvas-wrapper">
+                <canvas id="siri-canvas"></canvas>
+            </div>
+            <h2 class="ai-headline">Apple Intelligence 3.0</h2>
+            <div class="ai-desc-block">
+                苹果智能 3.0 深度融合人脑认知模型。通过 A20 Ultra 的神经突触处理器，为您提供真正主动的思维协助，并与您的脑机神经网络安全同步，时刻护航隐私。
+            </div>
+            
+            <div class="ai-features-grid">
+                <div class="ai-feature-card">
+                    <span class="icon">🧠</span>
+                    <h5>脑机同步 (NeuroLink Sync)</h5>
+                    <p>通过轻量脑电波或视线追踪感知意图，提前为您预载应用并完成日常任务。</p>
+                </div>
+                <div class="ai-feature-card">
+                    <span class="icon">🌌</span>
+                    <h5>空间全息拟态</h5>
+                    <p>智能助理 Siri 可以全息投影在您身前，支持自然的手势指令与面对面无间沟通。</p>
+                </div>
+                <div class="ai-feature-card">
+                    <span class="icon">🛡️</span>
+                    <h5>全时量子加密</h5>
+                    <p>您的所有思维记录与私人数据均在本地通过量子级硬件加密，绝对无法被窃听或泄露。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- iPhone 18 Ultra 颜色与配置互动展示区 -->
+        <section class="section customizer-section" id="customizer-section">
+            <div class="customizer-container scroll-reveal">
+                <div class="customizer-preview">
+                    <div class="customizer-preview-bg" id="preview-glow"></div>
+                    <div class="iphone-img-container">
+                        <img src="images/iphone_18_ultra_hero.png" id="iphone-preview" alt="iPhone 选配预览">
+                        <div class="specular-shine" id="specular-shine"></div>
+                    </div>
+                    <!-- Customizer 3D holographic platform dial base -->
+                    <div class="customizer-platform">
+                        <div class="platform-ring ring-outer"></div>
+                        <div class="platform-ring ring-middle"></div>
+                        <div class="platform-ring ring-inner"></div>
+                        <div class="platform-ticks"></div>
+                        <div class="platform-metrics">
+                            <span class="metric-angle">0.00°</span>
+                            <span class="metric-status">TITANIUM RADIAL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="customizer-options">
+                    <h3>iPhone 18 Ultra</h3>
+                    <p class="tagline">自愈合液态钛金属设计。内置全息投影引擎与 Apple Intelligence 3.0。</p>
+                    
+                    <!-- 颜色选择 -->
+                    <div class="option-group">
+                        <div class="option-title">外观 (液态钛金属)</div>
+                        <div class="color-picker">
+                            <div class="color-dot dot-cyan active" data-color="cyan" title="钛灰蓝 Slate Titanium Blue"></div>
+                            <div class="color-dot dot-obsidian" data-color="obsidian" title="曜石黑 Space Obsidian Black"></div>
+                            <div class="color-dot dot-gold" data-color="gold" title="香槟金 Champagne Gold"></div>
+                            <div class="color-dot dot-silver" data-color="silver" title="星云银 Nebula Silver"></div>
+                        </div>
+                    </div>
+
+                    <!-- 容量选择 -->
+                    <div class="option-group">
+                        <div class="option-title">存储容量</div>
+                        <div class="spec-grid">
+                            <div class="spec-card active" data-storage="256" data-price="12999">
+                                <div class="capacity">256 GB</div>
+                                <div class="price-diff">包含在起售价中</div>
+                            </div>
+                            <div class="spec-card" data-storage="512" data-price="14499">
+                                <div class="capacity">512 GB</div>
+                                <div class="price-diff">+ RMB 1,500</div>
+                            </div>
+                            <div class="spec-card" data-storage="1024" data-price="15999">
+                                <div class="capacity">1 TB</div>
+                                <div class="price-diff">+ RMB 3,000</div>
+                            </div>
+                            <div class="spec-card" data-storage="2048" data-price="18999">
+                                <div class="capacity">2 TB (Spatial)</div>
+                                <div class="price-diff">+ RMB 6,000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 价格与购买按钮 -->
+                    <div class="price-summary">
+                        <div class="price-label">全款总额</div>
+                        <div class="price-value" id="price-value">RMB 12,999</div>
+                        <button class="button" id="buy-action-btn">加入购物袋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 六格矩阵促销区块 -->
+        <section class="section promo-grid">
+            <!-- 钛金属 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-titanium">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">自愈合液态钛中框</h3>
+                        <p class="tile-subhead">智能自愈合记忆合金中框，微小划痕数秒内自动弥合。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-cyan"></div>
+                </div>
+            </div>
+
+            <!-- 光子固态电池 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-battery">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">光子固态电池</h3>
+                        <p class="tile-subhead">3mm 超薄厚度，6500mAh 超凡电量，10分钟光子快充。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-purple"></div>
+                </div>
+            </div>
+
+            <!-- 脑机同步 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-neurolink">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">脑机同步感知</h3>
+                        <p class="tile-subhead">直连 Vision Pro 与脑机头带，眨眼间掌控全局。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-blue"></div>
+                </div>
+            </div>
+
+            <!-- 空间工作站 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-workspace">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">全息空间工作站</h3>
+                        <p class="tile-subhead">在半空中投影 100 英寸无界视窗，多任务并行。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-gold"></div>
+                </div>
+            </div>
+
+            <!-- 量子护盾 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-quantum">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">量子加密护盾</h3>
+                        <p class="tile-subhead">物理层量子纠缠验证，黑客木马彻底失效。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-red"></div>
+                </div>
+            </div>
+
+            <!-- 卫星通信 -->
+            <div class="tile-wrapper theme-dark scroll-reveal promo-tile-satellite">
+                <a href="#" class="tile-link"></a>
+                <div class="tile-content">
+                    <div class="tile-copy-wrapper">
+                        <h3 class="tile-headline">近地量子卫星组网</h3>
+                        <p class="tile-subhead">千颗量子卫星直连，无论荒漠深海，享万兆无缝宽带。</p>
+                    </div>
+                </div>
+                <div class="tile-image-wrapper">
+                    <div class="promo-glow glow-pink"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apple Spatial Volumetric Cinema -->
+        <section class="section section-tv-gallery">
+            <div class="gallery-headline-container">
+                <h2 class="gallery-headline">全息空间影院精彩纷呈</h2>
+            </div>
+            
+            <div class="carousel-viewport">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active" data-index="0">
+                        <a href="#" class="carousel-slide-link">
+                            <img src="https://is1-ssl.mzstatic.com/image/thumb/zFsLjGWiewkBj8SFd-VBnw/1250x668sr.jpg" class="bg-poster" alt="星际漫游">
+                            <div class="carousel-slide-content">
+                                <div class="carousel-slide-meta">
+                                    <h4 class="show-logo-img" style="color:white; font-size:24px; font-weight:700; margin-bottom:10px;">星际漫游：全息特别版</h4>
+                                    <p class="show-desc"><span>科幻</span> 太空歌剧，带你走进触手可及的悬浮猎户座星云。</p>
+                                </div>
+                                <button class="button button-neutral">立即投影播放</button>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide" data-index="1">
+                        <a href="#" class="carousel-slide-link">
+                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Hj0w3h6_8b-NM4nnDwjfzQ/1250x668sr.jpg" class="bg-poster" alt="神经漫游者">
+                            <div class="carousel-slide-content">
+                                <div class="carousel-slide-meta">
+                                    <h4 class="show-logo-img" style="color:white; font-size:24px; font-weight:700; margin-bottom:10px;">神经漫游者：次世代三维剧集</h4>
+                                    <p class="show-desc"><span>赛博朋克</span> 首款支持脑机交互的全沉浸式三维剧集。</p>
+                                </div>
+                                <button class="button button-neutral">立即投影播放</button>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide" data-index="2">
+                        <a href="#" class="carousel-slide-link">
+                            <img src="https://is1-ssl.mzstatic.com/image/thumb/pa_Dd2CLL-BlWQRqIurClw/1250x668sr.jpg" class="bg-poster" alt="人生切割术">
+                            <div class="carousel-slide-content">
+                                <div class="carousel-slide-meta">
+                                    <img src="https://is1-ssl.mzstatic.com/image/thumb/J7bMKs9REENSizTYepOTeg/220x54.png" class="show-logo-img" alt="Severance">
+                                    <p class="show-desc" style="margin-top:10px;"><span>悬疑空间版</span> 第二季重磅回归，全息透视你的记忆盲区。</p>
+                                </div>
+                                <button class="button button-neutral">立即投影播放</button>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide" data-index="3">
+                        <a href="#" class="carousel-slide-link">
+                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5d/6b/8a/5d6b8a24-1ba8-6a08-8596-47d0cadacd5d/fc3f421a-0ae3-48fa-9cfc-bf3c4f6240e2.png/1250x668sr.jpg" class="bg-poster" alt="Ted Lasso">
+                            <div class="carousel-slide-content">
+                                <div class="carousel-slide-meta">
+                                    <img src="https://is1-ssl.mzstatic.com/image/thumb/wY4kakhFPvD_8_pKkfu3AA/220x54.png" class="show-logo-img" alt="Ted Lasso">
+                                    <p class="show-desc" style="margin-top:10px;"><span>全息球场版</span> 艾美奖获奖热门剧集，置身球场中央教练席体验沉浸回放。</p>
+                                </div>
+                                <button class="button button-neutral">立即投影播放</button>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="carousel-controls">
+                <button class="carousel-arrow" id="carousel-prev" aria-label="上一张">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <ul class="carousel-dots" id="carousel-dots">
+                    <li class="carousel-dot active" data-index="0"></li>
+                    <li class="carousel-dot" data-index="1"></li>
+                    <li class="carousel-dot" data-index="2"></li>
+                    <li class="carousel-dot" data-index="3"></li>
+                </ul>
+                <button class="carousel-arrow" id="carousel-next" aria-label="下一张">
+                    <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部导航与页脚 -->
+    <footer class="global-footer">
+        <div class="footer-container">
+            <!-- 法律声明 -->
+            <div class="footer-disclosures">
+                <p>* 折抵换购服务由 Apple 概念合作伙伴提供。折抵金额仅能用于购买符合条件的全新 iPhone 18 系列。实际折抵金额取决于您的设备状况、配置和制造年份。所有设备均须经过全息诊断方可确定折抵金额。</p>
+                <p>本网站为 Apple iPhone 18 Ultra 概念官网的次世代前端与交互学术复刻版本，非商业化运营站点。</p>
+            </div>
+
+            <!-- 导航树 -->
+            <div class="footer-nav">
+                <!-- 第一列 -->
+                <div class="footer-col-section">
+                    <div class="footer-col-title">选购及了解</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#">商店</a></li>
+                        <li><a href="#">Mac</a></li>
+                        <li><a href="#">iPad</a></li>
+                        <li><a href="#">iPhone</a></li>
+                        <li><a href="#">Watch</a></li>
+                        <li><a href="#">Vision</a></li>
+                        <li><a href="#">AirPods</a></li>
+                        <li><a href="#">家居</a></li>
+                        <li><a href="#">配件</a></li>
+                        <li><a href="#">礼品卡</a></li>
+                    </ul>
+                </div>
+                <!-- 第二列 -->
+                <div class="footer-col-section">
+                    <div class="footer-col-title">账户</div>
+                    <ul class="footer-col-links" style="margin-bottom: 20px;">
+                        <li><a href="#">管理你的 Apple ID</a></li>
+                        <li><a href="#">Apple Store 账户</a></li>
+                        <li><a href="#">iCloud.com</a></li>
+                    </ul>
+                    <div class="footer-col-title">娱乐</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#">Apple TV+</a></li>
+                        <li><a href="#">Apple Music</a></li>
+                        <li><a href="#">Apple Arcade</a></li>
+                        <li><a href="#">Apple Podcasts</a></li>
+                        <li><a href="#">Apple Store</a></li>
+                    </ul>
+                </div>
+                <!-- 第三列 -->
+                <div class="footer-col-section">
+                    <div class="footer-col-title">Apple Store 零售店</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#">查找零售店</a></li>
+                        <li><a href="#">Genius Bar 天才吧</a></li>
+                        <li><a href="#">Today at Apple</a></li>
+                        <li><a href="#">讲座及活动</a></li>
+                        <li><a href="#">Apple 夏令营</a></li>
+                        <li><a href="#">Apple Store App</a></li>
+                        <li><a href="#">翻新与优惠</a></li>
+                        <li><a href="#">分期付款</a></li>
+                        <li><a href="#">Apple Trade In 折抵换购</a></li>
+                        <li><a href="#">订单状态</a></li>
+                        <li><a href="#">选购帮助</a></li>
+                    </ul>
+                </div>
+                <!-- 第四列 -->
+                <div class="footer-col-section">
+                    <div class="footer-col-title">商务应用</div>
+                    <ul class="footer-col-links" style="margin-bottom: 20px;">
+                        <li><a href="#">Apple 与商务</a></li>
+                        <li><a href="#">商务选购</a></li>
+                    </ul>
+                    <div class="footer-col-title">教育应用</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#">Apple 与教育</a></li>
+                        <li><a href="#">高校师生选购</a></li>
+                    </ul>
+                </div>
+                <!-- 第五列 -->
+                <div class="footer-col-section">
+                    <div class="footer-col-title">Apple 价值观</div>
+                    <ul class="footer-col-links" style="margin-bottom: 20px;">
+                        <li><a href="#">辅助功能</a></li>
+                        <li><a href="#">环境责任</a></li>
+                        <li><a href="#">隐私保护</a></li>
+                        <li><a href="#">供应商责任</a></li>
+                    </ul>
+                    <div class="footer-col-title">关于 Apple</div>
+                    <ul class="footer-col-links">
+                        <li><a href="#">Newsroom</a></li>
+                        <li><a href="#">Apple 领导层</a></li>
+                        <li><a href="#">工作机会</a></li>
+                        <li><a href="#">创造就业</a></li>
+                        <li><a href="#">投资人</a></li>
+                        <li><a href="#">道德与合规</a></li>
+                        <li><a href="#">活动</a></li>
+                        <li><a href="#">联系 Apple</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 页脚底部声明 -->
+            <div class="footer-shop">
+                更多选购方式：<a href="#">查找零售店</a> 或 <a href="#">服务商</a>，或拨打 400-666-8800。
+            </div>
+            
+            <div class="footer-legal">
+                <div class="footer-copyright">Copyright © 2026 Apple Inc. 保留所有权利。</div>
+                <ul class="footer-legal-links">
+                    <li><a href="#">隐私政策</a></li>
+                    <li><a href="#">服务条款</a></li>
+                    <li><a href="#">销售政策</a></li>
+                    <li><a href="#">法律信息</a></li>
+                    <li><a href="#">网站地图</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Siri 未来智能全息控制舱 -->
+    <div class="siri-ai-cockpit" id="siri-ai-cockpit">
+        <div class="siri-cockpit-trigger" id="siri-cockpit-trigger" title="开启 Apple Intelligence">
+            <div class="siri-orb-pulse-ring ring-1"></div>
+            <div class="siri-orb-pulse-ring ring-2"></div>
+            <canvas id="siri-cockpit-orb"></canvas>
+        </div>
+        
+        <div class="siri-hud-panel" id="siri-hud-panel">
+            <div class="hud-panel-header">
+                <span class="hud-panel-title">APPLE INTELLIGENCE</span>
+                <button class="hud-panel-close" id="hud-panel-close">✕</button>
+            </div>
+            <div class="hud-panel-body">
+                <div class="hud-chat-history" id="hud-chat-history">
+                    <div class="chat-bubble assistant">
+                        <span class="chat-prefix">Siri </span>
+                        空间助理已就绪。请选择操作进行系统诊断或外观透视：
+                    </div>
+                </div>
+                <div class="hud-quick-actions">
+                    <button class="hud-btn" data-action="scanning">系统全息诊断</button>
+                    <button class="hud-btn" data-action="blueprint">显示透视蓝图</button>
+                    <button class="hud-btn" data-action="assemble">还原实体外壳</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 交互脚本引入 -->
+    <script src="js/interactive-fx.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/scroll-animation.js"></script>
+    <script src="js/customizer.js"></script>
+
+</body>
+</html>
