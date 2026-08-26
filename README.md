@@ -1,4 +1,5 @@
 <div align="center">
+  <p><a href="README.zh-CN.md">简体中文</a> · <a href="https://futuredo.github.io/iphone-18-ultra-concept/">Live Demo</a></p>
   <img src="./images/iphone_18_ultra_hero.png" width="800" alt="iPhone 18 Ultra Hero">
   
   <br />
